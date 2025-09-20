@@ -1,0 +1,54 @@
+package com.br.desafiocadastro.pedrohqo;
+
+import java.io.IOException;
+import java.util.Scanner;
+
+public class Menu {
+	private final String path = "/home/pedrohqo/ProjectsPersonal/desafio-Do0-a-Vaga/challenge-cadastro-pets/formulario.txt";
+	private Scanner scan;
+	
+	public void exibirMenuPrincipal() {
+		this.scan = new Scanner(System.in);
+		int opcao;
+		do {
+			exibirOpcoes();
+			System.out.println("Escolha uma opção:");
+			opcao = scan.nextInt();
+			processarOpcao(opcao);
+		}while(opcao != 6);
+	}
+	
+	public void exibirOpcoes() {
+		String menuInicial = """
+				1. Cadastrar um novo pet
+				2. Alterar os dados do pet cadastrado
+				3. Deletar um pet cadastrado
+				4. Listar todos os pets cadastrados
+				5. Listar pets por algum critério (idade, nome, raça)
+				6. Sair
+				""";
+		System.out.println(menuInicial);	
+	}
+	
+	private void processarOpcao(int opcao) {
+		try {
+			switch (opcao) {
+			case 1 -> cadastrarNovoPet();
+			case 6 -> System.out.println("SAINDO...");
+			default -> System.out.println("Opção inválida!");
+			}
+			
+		}catch(Exception e) {
+			System.out.println("Falha ao exibir menu. Tente novamente mais tarde");
+		}
+	}
+
+	private void cadastrarNovoPet() throws IOException {
+		
+		ManipuladorArquivo.leitor(path);
+		
+	}
+	
+	
+
+}

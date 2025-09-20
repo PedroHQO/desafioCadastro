@@ -1,0 +1,14 @@
+package com.br.desafiocadastro.pedrohqo;
+
+import java.io.IOException;
+
+public class Main {
+
+	public static void main(String[] args) throws IOException {
+		String path = "home/pedrohqo/ProjectsPersonal/desafio-Do0-a-Vaga/challenge-cadastro-pets/formulario.txt";
+		
+		ManipuladorArquivo.leitor(path);
+
+	}
+
+}

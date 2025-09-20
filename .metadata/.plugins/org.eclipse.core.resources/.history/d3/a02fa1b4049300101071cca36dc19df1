@@ -1,0 +1,12 @@
+package com.br.desafiocadastro.pedrohqo;
+
+public class Main {
+
+	public static void main(String[] args) {
+		String path = "home/pedrohqo/ProjectsPersonal/desafio-Do0-a-Vaga/challenge-cadastro-pets/formulario.txt";
+		
+		ManipuladorArquivo.leitor(path);
+
+	}
+
+}
