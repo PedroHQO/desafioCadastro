@@ -25,7 +25,7 @@ public class Menu {
                 processarOpcao(opcao);
             }else{
                 System.out.println("Número inválido. Por favor digite apenas números!");
-                //scan.next();
+                scan.next();
             }
 
 		}while(opcao != 6);
@@ -66,9 +66,7 @@ public class Menu {
         try {
             List<String> perguntas = createFile.leitor(arquivoPerguntas);
 
-
             Pet novoPet = createFile.criarArquiResposta(perguntas);
-
 
             createFile.salvarRespostas(novoPet, arquivoRespostas);
 
@@ -79,14 +77,6 @@ public class Menu {
         } catch (NumberFormatException e) {
             System.err.println("Erro: A idade informada nao e um numero valido.");
         }
-    }
-
-    public Scanner getScan() {
-        return scan;
-    }
-
-    public void setScan(Scanner scan) {
-        this.scan = scan;
     }
 }
 

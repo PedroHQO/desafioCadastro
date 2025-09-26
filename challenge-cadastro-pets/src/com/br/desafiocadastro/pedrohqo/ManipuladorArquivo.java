@@ -34,8 +34,26 @@ public class ManipuladorArquivo {
             for(int i=0; i<perguntas.size(); i++){
                 switch (i){
                     case 0:
-                        System.out.println(perguntas.get(i));
-                        pet.nome = scan.nextLine();
+                        while(true){
+                            System.out.println(perguntas.get(i));
+                            pet.nome = scan.nextLine();
+                            try{
+                                String[] nomeSobrenome = pet.nome.split(" ", 2);
+                                String reg = "/[a-zA-Z\u00C0-\u00FF ]+/i";
+                                if(nomeSobrenome.length > 1){
+                                    String nome = nomeSobrenome[0];
+                                    String sobrenome = nomeSobrenome[1];
+                                    break;
+                                }
+                                if(!pet.nome.matches(reg)){
+                                    System.out.println("Nome e Sobrenome deverá conter apenas letras");
+                                }
+                                System.out.println("Nome e Sobrenome é obrigatório!");
+
+                            }catch(Exception e){
+                                System.out.println("Erro" + e.getMessage());
+                            }
+                        }
                         break;
                     case 1:
                         while(true){
@@ -77,17 +95,21 @@ public class ManipuladorArquivo {
                     case 3:
                         System.out.println(perguntas.get(i));
                         pet.endereco = scan.nextLine();
+                        break;
                     case 4:
                         System.out.println(perguntas.get(i));
                         pet.idade = scan.nextInt();
-                        //scan.nextLine();
+                        scan.nextLine();
+                        break;
                     case 5:
                         System.out.println(perguntas.get(i));
                         pet.peso = scan.nextDouble();
-                        //scan.nextLine();
+                        scan.nextLine();
+                        break;
                     case 6:
                         System.out.println(perguntas.get(i));
                         pet.raca = scan.nextLine();
+                        break;
                 }
             }
         }catch(Exception e){

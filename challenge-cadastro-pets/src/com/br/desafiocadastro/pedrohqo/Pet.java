@@ -77,12 +77,12 @@ public class Pet {
     @Override
     public String toString() {
         return
-                "1.'" + nome + '\'' +
-                ", 2.'" + endereco + '\'' +
-                ", 3." + idade +
-                ", 4." + peso +
-                ", 5.'" + raca + '\'' +
-                ", 6." + tipo +
-                ", 7." + sexo;
+                "1." + nome + "\n"  +
+                "2.'" + tipo + "\n" +
+                "3." + sexo + "\n" +
+                "4." + endereco + "\n" +
+                "5.'" + idade + "\n" +
+                "6." + peso + "\n" +
+                "7." + raca;
     }
 }
