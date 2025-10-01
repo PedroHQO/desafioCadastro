@@ -1,9 +1,11 @@
 package com.br.desafiocadastro.pedrohqo;
 
+import java.util.Arrays;
+
 public class Pet {
     String nome;
-    String endereco;
-    int idade;
+    String[] endereco = new String[3];
+    Double idade;
     Double peso;
     String raca;
     TipoPet tipo;
@@ -18,20 +20,12 @@ public class Pet {
         this.nome = nome;
     }
 
-    public String getEndereco() {
+    public String[] getEndereco() {
         return endereco;
     }
 
-    public void setEndereco(String endereco) {
+    public void setEndereco(String[] endereco) {
         this.endereco = endereco;
-    }
-
-    public int getIdade() {
-        return idade;
-    }
-
-    public void setIdade(int idade) {
-        this.idade = idade;
     }
 
     public Double getPeso() {
@@ -40,6 +34,14 @@ public class Pet {
 
     public void setPeso(Double peso) {
         this.peso = peso;
+    }
+
+    public Double getIdade() {
+        return idade;
+    }
+
+    public void setIdade(Double idade) {
+        this.idade = idade;
     }
 
     public String getRaca() {
@@ -78,11 +80,11 @@ public class Pet {
     public String toString() {
         return
                 "1." + nome + "\n"  +
-                "2.'" + tipo + "\n" +
+                "2." + tipo + "\n" +
                 "3." + sexo + "\n" +
-                "4." + endereco + "\n" +
-                "5.'" + idade + "\n" +
-                "6." + peso + "\n" +
+                "4." + Arrays.toString(endereco).replace("[]", " ") + "\n" +
+                "5." + idade + " anos" + "\n" +
+                "6." + peso + "kg" + "\n" +
                 "7." + raca;
     }
 }
